@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NoZe — noze.ink</title>
+  <meta name="description" content="NoZe — el yapımı premium kaligrafi ve duvar sanatı. Komisyon, koleksiyon, global gönderim." />
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#07070A;color:#fff}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px}
+    .nav{position:sticky;top:0;background:rgba(7,7,10,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.6px}
+    .dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.8)}
+    a{color:inherit;text-decoration:none;opacity:.85} a:hover{opacity:1}
+    .hero{padding:56px 0}
+    h1{margin:10px 0 12px;font-size:48px;line-height:1.05}
+    p{margin:0;color:rgba(255,255,255,.7);line-height:1.7;max-width:62ch}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+    .card{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.04);padding:16px}
+    .card b{display:block;margin-bottom:6px}
+    footer{border-top:1px solid rgba(255,255,255,.10);margin-top:40px;padding:18px 0;color:rgba(255,255,255,.55)}
+    @media(max-width:860px){h1{font-size:38px}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="wrap">
+      <div class="brand"><span class="dot"></span> NoZe</div>
+      <div style="display:flex;gap:14px">
+        <a href="#work">Çalışmalar</a>
+        <a href="#contact">İletişim</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div style="opacity:.75;font-weight:700">El yapımı premium kaligrafi & duvar sanatı</div>
+      <h1>Minimal. Zarif. Ömürlük.</h1>
+      <p>NoZe, tamamen elde üretilen kaligrafi ve tipografik işler ile mekanlara karakter katar.</p>
+
+      <div class="btns">
+        <a class="btn" href="#contact">Komisyon Talebi</a>
+        <a class="btn" href="#work">Portföyü Gör</a>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <b>İletişim</b>
+      <p>hello@noze.ink<br/>Instagram: @noze.ink</p>
+    </section>
+
+    <footer class="wrap">© <span id="y"></span> NoZe — noze.ink</footer>
+  </main>
+
+  <script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+</body>
+</html>
