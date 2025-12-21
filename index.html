@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
     :root{
       --bg: #0e0e11;
       --text: rgba(255,255,255,0.92);
@@ -13,15 +15,14 @@
       --line: rgba(255,255,255,0.12);
       --card: rgba(255,255,255,0.04);
       --card2: rgba(255,255,255,0.07);
-      --focus: rgba(255,255,255,0.18);
     }
 
-    *{ box-sizing: border-box; }
+    *{ box-sizing:border-box; }
 
     body{
       margin:0;
       color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
       line-height:1.7;
       background:
         radial-gradient(900px 600px at 15% 20%, rgba(140,90,255,0.18), transparent 60%),
@@ -31,7 +32,7 @@
       overflow-x:hidden;
     }
 
-    a{ color: var(--text); }
+    a{ color: var(--text); text-decoration: none; }
     a:hover{ opacity:0.85; }
 
     main{
@@ -40,29 +41,29 @@
       padding: 64px 20px 80px;
     }
 
-    /* Top language switch */
+    /* language switch */
     .lang-switch{
       position: fixed;
       top: 18px;
       right: 18px;
       z-index: 50;
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-      border: 1px solid var(--line);
+      display:flex;
+      gap:8px;
+      padding:10px;
+      border:1px solid var(--line);
       border-radius: 14px;
       background: rgba(14,14,17,0.65);
       backdrop-filter: blur(10px);
     }
 
     .lang-switch button{
-      appearance: none;
-      border: 1px solid var(--line);
+      appearance:none;
+      border:1px solid var(--line);
       background: transparent;
-      color: var(--muted);
+      color: rgba(255,255,255,0.70);
       padding: 8px 12px;
       border-radius: 12px;
-      cursor: pointer;
+      cursor:pointer;
       transition: 180ms ease;
       font-size: 13px;
       letter-spacing: 0.4px;
@@ -77,52 +78,56 @@
       color: var(--text);
     }
 
-    /* Typography */
+    /* headings */
     h1, h2{
-      font-weight: 350;
-      letter-spacing: 0.6px;
-      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      margin:0;
+      color: rgba(255,255,255,0.94);
     }
     h1{
-      font-size: clamp(44px, 6vw, 72px);
+      font-size: clamp(44px, 6vw, 74px);
       margin-top: 10px;
     }
     h2{
       margin-top: 84px;
       font-size: clamp(22px, 3.2vw, 34px);
     }
+
     p{
       max-width: 760px;
       color: var(--muted);
       margin: 14px 0;
+      font-size: 15px;
     }
 
-    /* HERO */
+    /* hero */
     .hero{
       position: relative;
-      padding: 110px 0 70px;
+      padding: 90px 0 55px;   /* daha kompakt */
       margin-bottom: 30px;
     }
 
-    /* wallpaper logo silhouette */
+    /* logo silhouette (wallpaper vibe) */
     .hero::after{
       content:"";
       position:absolute;
       left:50%;
-      top:-10px;
+      top: 18px;
       transform: translateX(-50%);
-      width: min(640px, 92vw);
-      height: 640px;
+      width: min(360px, 70vw);
+      height: 360px;
       background-image: url("NoZe%20Logo.png");
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
-      opacity: 0.12;           /* subtle */
-      filter: blur(0.9px);      /* hides PNG jaggies */
+      opacity: 0.26;          /* daha belirgin */
+      filter: blur(0.45px);   /* png pürüzünü saklar */
       pointer-events:none;
     }
 
-    /* glow + vignette */
+    /* glow */
     .hero::before{
       content:"";
       position:absolute;
@@ -137,23 +142,24 @@
     }
 
     .brandline{
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: rgba(255,255,255,0.55);
     }
 
     .tagline{
-      font-size: 18px;
-      color: rgba(255,255,255,0.78);
+      font-size: 17px;
+      color: rgba(255,255,255,0.80);
       margin-top: 12px;
+      letter-spacing: 0.2px;
     }
 
     .sub{
       font-size: 15px;
       color: rgba(255,255,255,0.62);
       margin-top: 10px;
-      max-width: 560px;
+      max-width: 600px;
     }
 
     .cta{
@@ -165,9 +171,8 @@
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.06);
-      text-decoration:none;
-      color: var(--text);
       transition: 200ms ease;
+      color: var(--text);
     }
     .cta:hover{
       border-color: rgba(255,255,255,0.28);
@@ -179,14 +184,13 @@
       font-size: 13px;
     }
 
-    /* Sections */
     .divider{
-      margin-top: 50px;
+      margin-top: 42px;
       border-top: 1px solid var(--line);
       width: min(820px, 100%);
     }
 
-    /* Works */
+    /* works */
     .works{
       display:grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -208,7 +212,7 @@
     }
 
     .work b{
-      font-weight: 450;
+      font-weight: 500;
       color: rgba(255,255,255,0.88);
       letter-spacing: 0.3px;
     }
@@ -226,7 +230,6 @@
       border-color: rgba(255,255,255,0.22);
     }
 
-    /* Footer */
     footer{
       margin-top: 110px;
       padding-top: 26px;
@@ -235,37 +238,23 @@
       font-size: 13px;
     }
 
-    /* Language handling */
     [data-lang]{ display:none; }
     [data-lang="en"]{ display:block; }
 
-    /* Soft reveal */
-    .reveal{
-      animation: reveal 650ms ease both;
-    }
-    @keyframes reveal{
-      from{ opacity:0; transform: translateY(6px); }
-      to{ opacity:1; transform: translateY(0); }
-    }
+    /* soft reveal */
+    .reveal{ animation: reveal 650ms ease both; }
+    @keyframes reveal{ from{ opacity:0; transform: translateY(6px);} to{ opacity:1; transform: translateY(0);} }
 
-    /* Mobile tweaks */
     @media (max-width: 520px){
-      .hero{
-        padding: 96px 0 60px;
-      }
+      .hero{ padding: 84px 0 50px; }
       .hero::after{
-        height: 520px;
-        top: -20px;
-        opacity: 0.10;
+        width: min(320px, 78vw);
+        height: 320px;
+        top: 10px;
+        opacity: 0.24;
       }
-      .lang-switch{
-        top: 12px;
-        right: 12px;
-        padding: 8px;
-      }
-      .lang-switch button{
-        padding: 7px 10px;
-      }
+      .lang-switch{ top: 12px; right: 12px; padding: 8px; }
+      .lang-switch button{ padding: 7px 10px; }
     }
   </style>
 </head>
@@ -371,7 +360,6 @@
       document.querySelectorAll('[data-lang]').forEach(el => el.style.display = 'none');
       document.querySelectorAll('[data-lang="' + lang + '"]').forEach(el => el.style.display = 'block');
 
-      // active button
       const en = document.getElementById('btn-en');
       const tr = document.getElementById('btn-tr');
       if(en && tr){
@@ -379,8 +367,6 @@
         tr.classList.toggle('active', lang === 'tr');
       }
     }
-
-    // default lang
     setLang('en');
   </script>
 </body>
