@@ -2,261 +2,386 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>NoZe — Handcrafted Calligraphy & Art</title>
+  <title>NoZe — Atelier</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0e0e11;
-      color: #eaeaea;
-      line-height: 1.6;
+    :root{
+      --bg: #0e0e11;
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --line: rgba(255,255,255,0.12);
+      --card: rgba(255,255,255,0.04);
+      --card2: rgba(255,255,255,0.07);
+      --focus: rgba(255,255,255,0.18);
     }
 
-    main {
-      max-width: 900px;
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.7;
+      background:
+        radial-gradient(900px 600px at 15% 20%, rgba(140,90,255,0.18), transparent 60%),
+        radial-gradient(700px 500px at 85% 30%, rgba(70,180,255,0.10), transparent 55%),
+        radial-gradient(900px 700px at 50% 95%, rgba(255,180,90,0.08), transparent 60%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{ color: var(--text); }
+    a:hover{ opacity:0.85; }
+
+    main{
+      max-width: 980px;
       margin: 0 auto;
-      padding: 60px 20px;
+      padding: 64px 20px 80px;
     }
 
-    h1, h2 {
-      font-weight: 300;
-      letter-spacing: 1px;
-    }
-
-    h1 {
-      font-size: 64px;
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      margin-top: 80px;
-      font-size: 32px;
-    }
-
-    p {
-      max-width: 720px;
-    }
-
-    .hero {
-      margin-bottom: 80px;
-    }
-
-    .tagline {
-      font-size: 18px;
-      opacity: 0.8;
-    }
-
-    .cta {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 18px;
-      border: 1px solid #888;
-      text-decoration: none;
-      color: #eaeaea;
-      transition: 0.3s;
-    }
-
-    .cta:hover {
-      background: #eaeaea;
-      color: #0e0e11;
-    }
-
-    .lang-switch {
+    /* Top language switch */
+    .lang-switch{
       position: fixed;
-      top: 20px;
-      right: 20px;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(14,14,17,0.65);
+      backdrop-filter: blur(10px);
     }
 
-    .lang-switch button {
-      background: none;
-      border: 1px solid #555;
-      color: #eaeaea;
-      margin-left: 5px;
-      padding: 5px 10px;
+    .lang-switch button{
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 12px;
       cursor: pointer;
+      transition: 180ms ease;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+    .lang-switch button:hover{
+      border-color: rgba(255,255,255,0.22);
+      color: var(--text);
+    }
+    .lang-switch button.active{
+      border-color: rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
     }
 
-    .works {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin-top: 30px;
+    /* Typography */
+    h1, h2{
+      font-weight: 350;
+      letter-spacing: 0.6px;
+      margin: 0;
+    }
+    h1{
+      font-size: clamp(44px, 6vw, 72px);
+      margin-top: 10px;
+    }
+    h2{
+      margin-top: 84px;
+      font-size: clamp(22px, 3.2vw, 34px);
+    }
+    p{
+      max-width: 760px;
+      color: var(--muted);
+      margin: 14px 0;
     }
 
-    .work {
-      border: 1px solid #333;
-      padding: 30px;
-      text-align: center;
-      opacity: 0.85;
+    /* HERO */
+    .hero{
+      position: relative;
+      padding: 110px 0 70px;
+      margin-bottom: 30px;
     }
 
-    footer {
-      margin-top: 120px;
-      padding-top: 30px;
-      border-top: 1px solid #333;
-      opacity: 0.6;
+    /* wallpaper logo silhouette */
+    .hero::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:-10px;
+      transform: translateX(-50%);
+      width: min(640px, 92vw);
+      height: 640px;
+      background-image: url("NoZe%20Logo.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.12;           /* subtle */
+      filter: blur(0.9px);      /* hides PNG jaggies */
+      pointer-events:none;
     }
 
-    [data-lang] {
-      display: none;
+    /* glow + vignette */
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-120px -40px -40px -40px;
+      background:
+        radial-gradient(circle at 50% 10%,
+          rgba(140,90,255,0.22),
+          rgba(70,180,255,0.10) 35%,
+          transparent 68%
+        );
+      pointer-events:none;
     }
 
-    [data-lang="en"] {
-      display: block;
+    .brandline{
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .tagline{
+      font-size: 18px;
+      color: rgba(255,255,255,0.78);
+      margin-top: 12px;
+    }
+
+    .sub{
+      font-size: 15px;
+      color: rgba(255,255,255,0.62);
+      margin-top: 10px;
+      max-width: 560px;
+    }
+
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top: 22px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      text-decoration:none;
+      color: var(--text);
+      transition: 200ms ease;
+    }
+    .cta:hover{
+      border-color: rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-1px);
+    }
+    .cta span{
+      color: rgba(255,255,255,0.60);
+      font-size: 13px;
+    }
+
+    /* Sections */
+    .divider{
+      margin-top: 50px;
+      border-top: 1px solid var(--line);
+      width: min(820px, 100%);
+    }
+
+    /* Works */
+    .works{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+      width: min(920px, 100%);
+    }
+
+    .work{
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px 18px;
+      min-height: 92px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      transition: 220ms ease;
+    }
+
+    .work b{
+      font-weight: 450;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 0.3px;
+    }
+
+    .work em{
+      font-style: normal;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      letter-spacing: 0.6px;
+    }
+
+    .work:hover{
+      transform: translateY(-2px);
+      background: var(--card2);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 110px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      color: rgba(255,255,255,0.52);
+      font-size: 13px;
+    }
+
+    /* Language handling */
+    [data-lang]{ display:none; }
+    [data-lang="en"]{ display:block; }
+
+    /* Soft reveal */
+    .reveal{
+      animation: reveal 650ms ease both;
+    }
+    @keyframes reveal{
+      from{ opacity:0; transform: translateY(6px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 520px){
+      .hero{
+        padding: 96px 0 60px;
+      }
+      .hero::after{
+        height: 520px;
+        top: -20px;
+        opacity: 0.10;
+      }
+      .lang-switch{
+        top: 12px;
+        right: 12px;
+        padding: 8px;
+      }
+      .lang-switch button{
+        padding: 7px 10px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="lang-switch">
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+    <button id="btn-tr" onclick="setLang('tr')">TR</button>
+  </div>
 
-<div class="lang-switch">
-  <button onclick="setLang('en')">EN</button>
-  <button onclick="setLang('tr')">TR</button>
-</div>
+  <main>
+    <!-- HERO -->
+    <section class="hero reveal">
+      <div class="brandline">NoZe Atelier</div>
+      <h1>NoZe</h1>
 
-<main>
+      <div data-lang="en">
+        <p class="tagline">Calligraphy • Tattoo Design • Mural Art</p>
+        <p class="sub">Original. Hand-drawn. Timeless. Created as signature pieces for people and spaces.</p>
+        <a class="cta" href="#contact">Request a custom piece <span>→</span></a>
+      </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <img class="logo" src="NoZe%20Logo.png" alt="NoZe Atelier logo" />
-    <h1>NoZe</h1>
+      <div data-lang="tr">
+        <p class="tagline">Kaligrafi • Dövme Tasarımı • Duvar Sanatı</p>
+        <p class="sub">Özgün. Elde çizilmiş. Zamansız. İnsanlar ve mekânlar için imza işler.</p>
+        <a class="cta" href="#contact">Özel çalışma talep et <span>→</span></a>
+      </div>
 
-    <div data-lang="en">
-      <p class="tagline">Handcrafted Calligraphy & Art</p>
-      <p>Original. Hand-drawn. Timeless.</p>
-      <a class="cta" href="#contact">Request a custom piece</a>
+      <div class="divider"></div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <h2 data-lang="en" class="reveal">Manifesto</h2>
+    <div data-lang="en" class="reveal">
+      <p>NoZe is an atelier rooted in original expression.</p>
+      <p>We work with calligraphy, tattoo design, and mural art — not as separate disciplines, but as different surfaces for the same intention.</p>
+      <p>Every piece begins with feeling. Not trends. Not repetition.</p>
+      <p>Our work is slow by choice. Deliberate. Each line is drawn with presence, carrying emotion, balance, and identity.</p>
+      <p>Nothing is copied. Nothing is reproduced. Every work is created as a signature — meant to belong to one person, one space, one moment.</p>
+      <p>We believe art should be felt before it is understood.</p>
     </div>
 
-    <div data-lang="tr">
-      <p class="tagline">El Yapımı Kaligrafi & Sanat</p>
-      <p>Özgün. Elde çizilmiş. Zamansız.</p>
-      <a class="cta" href="#contact">Özel çalışma talep et</a>
+    <h2 data-lang="tr" class="reveal">Manifesto</h2>
+    <div data-lang="tr" class="reveal">
+      <p>NoZe, özgün ifadenin merkezinde duran bir atölyedir.</p>
+      <p>Kaligrafi, dövme tasarımı ve duvar sanatıyla çalışırız — bunları ayrı disiplinler olarak değil, aynı niyetin farklı yüzeylerdeki yansımaları olarak görürüz.</p>
+      <p>Her iş duyguyla başlar. Trendlerle değil. Tekrarla hiç değil.</p>
+      <p>Çalışmalarımız bilinçli olarak yavaştır. Her çizgi anda kalarak atılır; duygu, denge ve kimlik taşır.</p>
+      <p>Hiçbir iş kopyalanmaz. Hiçbiri yeniden üretilmez. Her çalışma bir imza olarak yaratılır — tek bir kişiye, tek bir mekâna, tek bir ana ait.</p>
+      <p>Bizce sanat, anlaşılmadan önce hissedilmelidir.</p>
     </div>
-  </section>
 
-  <!-- MANIFESTO -->
-  <h2 data-lang="en">Manifesto</h2>
-  <div data-lang="en">
-    <p>NoZe is an atelier rooted in original expression.</p>
-    <p>
-      We work with calligraphy, tattoo design, and mural art —
-      not as separate disciplines, but as different surfaces for the same intention.
-    </p>
-    <p>Every piece begins with feeling. Not trends. Not repetition.</p>
-    <p>
-      Our work is slow by choice. Deliberate.
-      Each line is drawn with presence, carrying emotion, balance, and identity.
-    </p>
-    <p>
-      Nothing is copied. Nothing is reproduced.
-      Every work is created as a signature —
-      meant to belong to one person, one space, one moment.
-    </p>
-    <p>We believe art should be felt before it is understood.</p>
-  </div>
+    <!-- WORKS -->
+    <h2 data-lang="en" class="reveal">Featured Works</h2>
+    <div class="works reveal" data-lang="en">
+      <div class="work"><b>No.01 — Silence</b><em>Signature</em></div>
+      <div class="work"><b>No.02 — Origin</b><em>Signature</em></div>
+      <div class="work"><b>No.03 — Orbit</b><em>Signature</em></div>
+    </div>
 
-  <h2 data-lang="tr">Manifesto</h2>
-  <div data-lang="tr">
-    <p>NoZe, özgün ifadenin merkezinde duran bir atölyedir.</p>
-    <p>
-      Kaligrafi, dövme tasarımı ve duvar sanatıyla çalışırız —
-      bunları ayrı disiplinler olarak değil,
-      aynı niyetin farklı yüzeylerdeki yansımaları olarak görürüz.
-    </p>
-    <p>Her iş duyguyla başlar. Trendlerle değil. Tekrarla hiç değil.</p>
-    <p>
-      Çalışmalarımız bilinçli olarak yavaştır.
-      Her çizgi anda kalarak atılır; duygu, denge ve kimlik taşır.
-    </p>
-    <p>
-      Hiçbir iş kopyalanmaz. Hiçbiri yeniden üretilmez.
-      Her çalışma bir imza olarak yaratılır —
-      tek bir kişiye, tek bir mekâna, tek bir ana ait.
-    </p>
-    <p>Bizce sanat, anlaşılmadan önce hissedilmelidir.</p>
-  </div>
+    <h2 data-lang="tr" class="reveal">Öne Çıkan Çalışmalar</h2>
+    <div class="works reveal" data-lang="tr">
+      <div class="work"><b>No.01 — Silence</b><em>İmza</em></div>
+      <div class="work"><b>No.02 — Origin</b><em>İmza</em></div>
+      <div class="work"><b>No.03 — Orbit</b><em>İmza</em></div>
+    </div>
 
-  <!-- WORKS -->
-  <h2 data-lang="en">Featured Works</h2>
-  <div class="works" data-lang="en">
-    <div class="work">No.01 — Silence</div>
-    <div class="work">No.02 — Origin</div>
-    <div class="work">No.03 — Orbit</div>
-  </div>
+    <!-- HOW WE WORK -->
+    <h2 data-lang="en" class="reveal">How We Work</h2>
+    <div data-lang="en" class="reveal">
+      <p>Original calligraphy pieces created as standalone artworks.<br>Custom tattoo designs shaped around personal identity.<br>Mural art designed specifically for architectural spaces.</p>
+      <p>Each project is approached individually. Scale, surface, and context shape the final work.</p>
+      <p>We collaborate with architects and interior designers when needed, creating site-specific pieces that become part of the space itself.</p>
+      <p>Custom commissions are always welcome.</p>
+    </div>
 
-  <h2 data-lang="tr">Öne Çıkan Çalışmalar</h2>
-  <div class="works" data-lang="tr">
-    <div class="work">No.01 — Silence</div>
-    <div class="work">No.02 — Origin</div>
-    <div class="work">No.03 — Orbit</div>
-  </div>
+    <h2 data-lang="tr" class="reveal">Nasıl Çalışıyoruz</h2>
+    <div data-lang="tr" class="reveal">
+      <p>Bağımsız sanat eserleri olarak üretilen özgün kaligrafiler.<br>Kişisel kimliğe göre şekillenen özel dövme tasarımları.<br>Mimariye ve mekâna özel tasarlanan duvar çalışmaları.</p>
+      <p>Her projeye tekil olarak yaklaşırız. Ölçek, yüzey ve bağlam işin formunu belirler.</p>
+      <p>Gerektiğinde mimarlar ve iç mimarlarla iş birliği yapar, mekânın bir parçası haline gelen özgün işler üretiriz.</p>
+      <p>Özel çalışmalar her zaman açıktır.</p>
+    </div>
 
-  <!-- HOW WE WORK -->
-  <h2 data-lang="en">How We Work</h2>
-  <div data-lang="en">
-    <p>
-      Original calligraphy pieces created as standalone artworks.<br>
-      Custom tattoo designs shaped around personal identity.<br>
-      Mural art designed specifically for architectural spaces.
-    </p>
-    <p>
-      Each project is approached individually.
-      Scale, surface, and context shape the final work.
-    </p>
-    <p>
-      We collaborate with architects and interior designers when needed,
-      creating site-specific pieces that become part of the space itself.
-    </p>
-    <p>Custom commissions are always welcome.</p>
-  </div>
+    <!-- CONTACT -->
+    <h2 id="contact" data-lang="en" class="reveal">Contact</h2>
+    <div data-lang="en" class="reveal">
+      <p><a href="mailto:ksk.noze@gmail.com">ksk.noze@gmail.com</a></p>
+      <p>For custom work & collaborations.</p>
+    </div>
 
-  <h2 data-lang="tr">Nasıl Çalışıyoruz</h2>
-  <div data-lang="tr">
-    <p>
-      Bağımsız sanat eserleri olarak üretilen özgün kaligrafiler.<br>
-      Kişisel kimliğe göre şekillenen özel dövme tasarımları.<br>
-      Mimariye ve mekâna özel tasarlanan duvar çalışmaları.
-    </p>
-    <p>
-      Her projeye tekil olarak yaklaşırız.
-      Ölçek, yüzey ve bağlam işin formunu belirler.
-    </p>
-    <p>
-      Gerektiğinde mimarlar ve iç mimarlarla iş birliği yapar,
-      mekânın bir parçası haline gelen özgün işler üretiriz.
-    </p>
-    <p>Özel çalışmalar her zaman açıktır.</p>
-  </div>
+    <h2 id="contact" data-lang="tr" class="reveal">İletişim</h2>
+    <div data-lang="tr" class="reveal">
+      <p><a href="mailto:ksk.noze@gmail.com">ksk.noze@gmail.com</a></p>
+      <p>Özel çalışmalar ve iş birlikleri için.</p>
+    </div>
 
-  <!-- CONTACT -->
-  <h2 id="contact" data-lang="en">Contact</h2>
-  <div data-lang="en">
-    <p><a href="mailto:ksk.noze@gmail.com">ksk.noze@gmail.com</a></p>
-    <p>For custom work & collaborations.</p>
-  </div>
+    <footer>© NoZe Atelier</footer>
+  </main>
 
-  <h2 id="contact" data-lang="tr">İletişim</h2>
-  <div data-lang="tr">
-    <p><a href="mailto:ksk.noze@gmail.com">ksk.noze@gmail.com</a></p>
-    <p>Özel çalışmalar ve iş birlikleri için.</p>
-  </div>
+  <script>
+    function setLang(lang){
+      document.querySelectorAll('[data-lang]').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('[data-lang="' + lang + '"]').forEach(el => el.style.display = 'block');
 
-  <footer>© NoZe Atelier</footer>
+      // active button
+      const en = document.getElementById('btn-en');
+      const tr = document.getElementById('btn-tr');
+      if(en && tr){
+        en.classList.toggle('active', lang === 'en');
+        tr.classList.toggle('active', lang === 'tr');
+      }
+    }
 
-</main>
-
-<script>
-  function setLang(lang) {
-    document.querySelectorAll('[data-lang]').forEach(el => {
-      el.style.display = 'none';
-    });
-    document.querySelectorAll('[data-lang="' + lang + '"]').forEach(el => {
-      el.style.display = 'block';
-    });
-  }
-</script>
-
+    // default lang
+    setLang('en');
+  </script>
 </body>
 </html>
