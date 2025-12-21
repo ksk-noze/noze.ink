@@ -1,61 +1,141 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>NoZe — noze.ink</title>
-  <meta name="description" content="NoZe — el yapımı premium kaligrafi ve duvar sanatı. Komisyon, koleksiyon, global gönderim." />
+  <title>NoZe — Handcrafted Calligraphy & Art</title>
+  <meta name="description" content="NoZe is a handcrafted calligraphy studio. Original, hand-drawn works. No digital shortcuts. No mass production."/>
   <style>
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#07070A;color:#fff}
-    .wrap{max-width:1080px;margin:0 auto;padding:28px}
-    .nav{position:sticky;top:0;background:rgba(7,7,10,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12)}
-    .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.6px}
-    .dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.8)}
-    a{color:inherit;text-decoration:none;opacity:.85} a:hover{opacity:1}
-    .hero{padding:56px 0}
-    h1{margin:10px 0 12px;font-size:48px;line-height:1.05}
-    p{margin:0;color:rgba(255,255,255,.7);line-height:1.7;max-width:62ch}
-    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .btn{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-weight:700}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-    .card{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.04);padding:16px}
-    .card b{display:block;margin-bottom:6px}
-    footer{border-top:1px solid rgba(255,255,255,.10);margin-top:40px;padding:18px 0;color:rgba(255,255,255,.55)}
-    @media(max-width:860px){h1{font-size:38px}.grid{grid-template-columns:1fr}}
+    body{margin:0;background:#050505;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;line-height:1.6}
+    .wrap{max-width:960px;margin:0 auto;padding:48px 20px 72px}
+    h1{font-size:clamp(42px,6vw,80px);margin:0 0 14px;font-weight:600;letter-spacing:-0.02em}
+    h2{margin-top:64px;font-size:13px;letter-spacing:0.28em;text-transform:uppercase;opacity:.55}
+    p{max-width:680px;font-size:17px;opacity:.9;margin:0 0 14px}
+    a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+    footer{margin-top:88px;font-size:13px;opacity:.45}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}
+    .brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+    .lang{display:flex;gap:8px}
+    .btn{
+      border:1px solid rgba(255,255,255,.16);
+      background:transparent;color:#f2f2f2;
+      padding:8px 10px;border-radius:12px;
+      font-weight:600;font-size:12px;letter-spacing:.06em;
+      cursor:pointer;opacity:.75
+    }
+    .btn.active{opacity:1;border-color:rgba(255,255,255,.35)}
+    .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+    .work{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:26px;min-height:120px;background:rgba(255,255,255,.02)}
+    .cta{display:inline-block;margin-top:8px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);font-weight:700}
+    /* Dil görünürlüğü */
+    [data-lang]{display:none}
+    html[lang="en"] [data-lang="en"]{display:block}
+    html[lang="tr"] [data-lang="tr"]{display:block}
   </style>
 </head>
+
 <body>
-  <div class="nav">
-    <div class="wrap">
-      <div class="brand"><span class="dot"></span> NoZe</div>
-      <div style="display:flex;gap:14px">
-        <a href="#work">Çalışmalar</a>
-        <a href="#contact">İletişim</a>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="brand">NoZe Studio</div>
+      <div class="lang" aria-label="Language">
+        <button class="btn" id="btnEN" type="button">EN</button>
+        <button class="btn" id="btnTR" type="button">TR</button>
       </div>
     </div>
-  </div>
 
-  <main class="wrap">
-    <section class="hero">
-      <div style="opacity:.75;font-weight:700">El yapımı premium kaligrafi & duvar sanatı</div>
-      <h1>Minimal. Zarif. Ömürlük.</h1>
-      <p>NoZe, tamamen elde üretilen kaligrafi ve tipografik işler ile mekanlara karakter katar.</p>
+    <!-- HERO -->
+    <section>
+      <div data-lang="en">
+        <h1>NoZe</h1>
+        <p>Handcrafted Calligraphy & Art<br>Original. Hand-drawn. Timeless.</p>
+        <a class="cta" href="#contact">Request a custom piece</a>
+      </div>
 
-      <div class="btns">
-        <a class="btn" href="#contact">Komisyon Talebi</a>
-        <a class="btn" href="#work">Portföyü Gör</a>
+      <div data-lang="tr">
+        <h1>NoZe</h1>
+        <p>El Yapımı Kaligrafi & Sanat<br>Özgün. Elde çizilmiş. Zamansız.</p>
+        <a class="cta" href="#contact">Özel çalışma talep et</a>
       </div>
     </section>
 
-    <section id="contact" class="card">
-      <b>İletişim</b>
-      <p>hello@noze.ink<br/>Instagram: @noze.ink</p>
-    </section>
+    <!-- MANIFESTO -->
+    <h2 data-lang="en">Manifesto</h2>
+    <div data-lang="en">
+      <p>NoZe is a calligraphy studio focused on handcrafted, original letterforms.</p>
+      <p>Each piece is drawn by hand.<br>No digital shortcuts.<br>No mass production.</p>
+      <p>Every work carries its own character, imperfections, and rhythm.</p>
+    </div>
 
-    <footer class="wrap">© <span id="y"></span> NoZe — noze.ink</footer>
+    <h2 data-lang="tr">Manifesto</h2>
+    <div data-lang="tr">
+      <p>NoZe, el yapımı ve özgün harf formlarına odaklanan bir kaligrafi stüdyosudur.</p>
+      <p>Her çalışma elde çizilir.<br>Dijital kısayol yok.<br>Seri üretim yok.</p>
+      <p>Her iş kendi karakterini, kusurlarını ve ritmini taşır.</p>
+    </div>
+
+    <!-- WORKS -->
+    <h2 data-lang="en">Featured Works</h2>
+    <div class="works" data-lang="en">
+      <div class="work">No.01 — Silence</div>
+      <div class="work">No.02 — Origin</div>
+      <div class="work">No.03 — Orbit</div>
+    </div>
+
+    <h2 data-lang="tr">Öne Çıkan Çalışmalar</h2>
+    <div class="works" data-lang="tr">
+      <div class="work">No.01 — Silence</div>
+      <div class="work">No.02 — Origin</div>
+      <div class="work">No.03 — Orbit</div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <h2 data-lang="en">How it works</h2>
+    <div data-lang="en">
+      <p>Hand-drawn on paper.<br>Original works & limited prints.<br>Worldwide shipping (when available).</p>
+      <p>Custom pieces available upon request.</p>
+    </div>
+
+    <h2 data-lang="tr">Nasıl Çalışıyoruz</h2>
+    <div data-lang="tr">
+      <p>Çalışmalar kağıt üzerinde elde çizilir.<br>Orijinal işler ve sınırlı baskılar.<br>Uygun olduğunda dünya geneline gönderim.</p>
+      <p>Talep üzerine özel çalışmalar yapılır.</p>
+    </div>
+
+    <!-- CONTACT -->
+    <h2 id="contact" data-lang="en">Contact</h2>
+    <div data-lang="en">
+      <p><a href="mailto:ksk.noze@gmail.com">ksk.noze@gmail.com</a></p>
+      <p>For custom work & collaborations.</p>
+    </div>
+
+    <h2 id="contact" data-lang="tr">İletişim</h2>
+    <div data-lang="tr">
+      <p><a href="mailto:ksk.noze@gmail.com">ksk.noze@gmail.com</a></p>
+      <p>Özel çalışmalar ve iş birlikleri için.</p>
+    </div>
+
+    <footer>© NoZe Studio</footer>
   </main>
 
-  <script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+  <script>
+    const btnEN = document.getElementById('btnEN');
+    const btnTR = document.getElementById('btnTR');
+
+    function setLang(lang){
+      document.documentElement.setAttribute('lang', lang);
+      localStorage.setItem('noze_lang', lang);
+      btnEN.classList.toggle('active', lang === 'en');
+      btnTR.classList.toggle('active', lang === 'tr');
+    }
+
+    btnEN.addEventListener('click', () => setLang('en'));
+    btnTR.addEventListener('click', () => setLang('tr'));
+
+    const saved = localStorage.getItem('noze_lang');
+    const browser = (navigator.language || '').toLowerCase();
+    const initial = saved || (browser.startsWith('tr') ? 'tr' : 'en');
+    setLang(initial);
+  </script>
 </body>
 </html>
